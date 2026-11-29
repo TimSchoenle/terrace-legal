@@ -5,7 +5,7 @@ use std::fmt;
 use std::sync::Arc;
 
 use sha2::{Digest as _, Sha256};
-use terrace_config::schema::{Refine, Refinement};
+use terrace_describe::{Refine, Refinement};
 use terrace_legal_model::{Digest, LegalDocumentView, LegalKind, LocaleTag, Slug};
 use url::Url;
 
@@ -207,7 +207,7 @@ impl Catalog {
 /// The builder is also the schema's source for everything it checks: it implements
 /// [`Refine`], publishing the refinements of every registered [`Rule`] together with those of the
 /// built-in checks. A host passes the same builder value to
-/// [`Schema::refine_with`](terrace_config::schema::Schema::refine_with), under the key it mounts
+/// terrace-config's `Schema::refine_with`, under the key it mounts
 /// [`LegalConfig`] at, and to [`crate::Legal::with_builder`]. The crate documentation shows it.
 #[derive(Clone, Default)]
 pub struct CatalogBuilder {

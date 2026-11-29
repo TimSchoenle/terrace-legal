@@ -1,6 +1,6 @@
 //! Validation a host adds to the built-in checks.
 
-use terrace_config::schema::Refinement;
+use terrace_describe::Refinement;
 
 use crate::config::{LegalConfig, LegalDocument};
 use crate::issues::ConfigIssue;
@@ -21,7 +21,7 @@ use crate::issues::ConfigIssue;
 /// schema says what the types say, and a deployment generated from it fails when the rule refuses
 /// it. [`Self::refinements`] states the rule's check in the schema, from the same value that runs
 /// it, so the two cannot disagree. A host publishes every registered rule at once through
-/// [`crate::CatalogBuilder`], which implements [`terrace_config::schema::Refine`].
+/// [`crate::CatalogBuilder`], which implements [`terrace_describe::Refine`].
 ///
 /// **Soundness: a refinement is never stricter than the check.** Every configuration the refined
 /// schema rejects, [`Self::check_config`] or [`Self::check_document`] must reject too. The schema
@@ -66,7 +66,7 @@ pub trait Rule: Send + Sync + 'static {
 /// each slug, whatever the entry holds, so an external (`url`-only) document satisfies it. JSON
 /// Schema's `required` asserts exactly that presence and nothing about the entry.
 ///
-/// [`Schema::refine_with`](terrace_config::schema::Schema::refine_with) refuses, when the schema
+/// terrace-config's `Schema::refine_with` refuses, when the schema
 /// is built, a slug that some layer reaching `documents` cannot spell as an entry name. `a__b` is
 /// a valid slug, but its environment variable reads as the nested key `a.b`, so the schema would
 /// name an entry that variable cannot supply. Prefer slugs without `__`.

@@ -257,9 +257,9 @@ same invariant, or leaves the empty default.
 
 ## Compatibility
 
-| Library | axum | Dioxus | utoipa | terrace-config |
+| Library | axum | Dioxus | utoipa | terrace-describe |
 | --- | --- | --- | --- | --- |
-| `v0.3.9` | 0.8 | 0.7 | 6 | v0.17.0 |
+| `v0.3.9` | 0.8 | 0.7 | 6 | v1.0.0 |
 
 | | Supported |
 | --- | --- |
@@ -267,7 +267,10 @@ same invariant, or leaves the empty default.
 | Platforms | Linux and Windows, both in the test matrix |
 | Browsers | `wasm32-unknown-unknown`, checked for the three crates that ship there |
 
-A major bump of axum, Dioxus, utoipa or terrace-config is a breaking release of this library.
+A major bump of axum, Dioxus or utoipa, and any bump of terrace-describe, is a breaking release of
+this library. A host needs a terrace-config release that names the same terrace-describe tag; the
+terrace-config version itself is free, except that `LegalFixture` (`testing`) hands out the types of
+the one this library pins.
 
 ## Contributing
 

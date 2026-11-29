@@ -7,7 +7,7 @@
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
-use terrace_config::schema::Describe;
+use terrace_describe::Describe;
 
 /// The legal documents a deployment publishes.
 ///
