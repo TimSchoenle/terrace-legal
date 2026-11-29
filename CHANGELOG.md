@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.9](https://github.com/TimSchoenle/terrace-legal/compare/v0.3.8...v0.3.9) (2026-11-29)
+
+
+### Dependencies
+
+* **deps:** update rust crate sha2 to v0.11.2 ([#148](https://github.com/TimSchoenle/terrace-legal/issues/148)) ([1d454fa](https://github.com/TimSchoenle/terrace-legal/commit/1d454fad10c72717c30f2df6c5ef72d543e34af7))
+* **deps:** update rust crate terrace-config to v0.18.3 ([#143](https://github.com/TimSchoenle/terrace-legal/issues/143)) ([b186e70](https://github.com/TimSchoenle/terrace-legal/commit/b186e706163085b8040ca0d57594ed850ef71c76))
+
 ## [0.3.8](https://github.com/TimSchoenle/terrace-legal/compare/v0.3.7...v0.3.8) (2026-11-23)
 
 
