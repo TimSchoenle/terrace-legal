@@ -30,7 +30,7 @@ terrace-legal-markdown = { version = "0.3.9", path = "crates/terrace-legal-markd
 # those types with each of its releases: a host on another tag could then not describe them.
 terrace-describe = { git = "https://github.com/TimSchoenle/terrace-config", tag = "terrace-describe-v1.0.1" }
 # For tests and the `testing` feature only.
-terrace-config = { git = "https://github.com/TimSchoenle/terrace-config", rev = "168171980445a7b73848ae1305ae15a6db1444ae", default-features = false, features = ["loader", "schema"] }
+terrace-config = { git = "https://github.com/TimSchoenle/terrace-config", tag = "v0.19.0", default-features = false, features = ["loader", "schema"] }
 
 axum = { version = "0.8.9", default-features = false, features = ["json", "query", "original-uri"] }
 base64 = "0.23.1"
