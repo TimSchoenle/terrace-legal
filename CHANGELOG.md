@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0](https://github.com/TimSchoenle/terrace-legal/compare/v0.3.9...v0.4.0) (2026-11-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* `LegalConfig` and the rules implement `terrace_describe::Describe` and `Refine`. A host needs terrace-config 0.19.0 or later, on the same terrace-describe tag.
+
+### Features
+
+* describe the configuration through terrace-describe ([31877fe](https://github.com/TimSchoenle/terrace-legal/commit/31877feadd1bac43afa43aa566619285999df868))
+
+
+### Dependencies
+
+* **deps:** update rust to v1.100.1 ([#146](https://github.com/TimSchoenle/terrace-legal/issues/146)) ([f4d89e9](https://github.com/TimSchoenle/terrace-legal/commit/f4d89e9740263965e647dd0c30e9fcc518b29061))
+
 ## [0.3.9](https://github.com/TimSchoenle/terrace-legal/compare/v0.3.8...v0.3.9) (2026-11-29)
 
 
