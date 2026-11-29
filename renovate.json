@@ -7,6 +7,16 @@
   ],
   "packageRules": [
     {
+      "description": "Every crate in a build has to name the same terrace-describe tag, so a bump is a breaking release and moves together with terrace-config: both are bumped by hand, in a `feat!` pull request. Grouped with terrace-config, Renovate would title it as a non-breaking one.",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchDepNames": [
+        "terrace-describe"
+      ],
+      "enabled": false
+    },
+    {
       "description": "The MSRV is a compatibility promise, not a dependency: `rust-version` in Cargo.toml, the MSRV badge rendered into the README and the `msrv` CI job move together, as a decision.",
       "matchManagers": [
         "cargo"

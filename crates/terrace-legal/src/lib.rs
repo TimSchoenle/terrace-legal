@@ -56,7 +56,7 @@
 //!
 //! A rule that only runs at boot is invisible to whoever writes the configuration, so a rule also
 //! states what it checks in the configuration schema, through [`Rule::refinements`]. The builder
-//! implements terrace-config's [`Refine`](terrace_config::schema::Refine), so one call publishes
+//! implements [`Refine`](terrace_describe::Refine), so one call publishes
 //! every registered rule and every built-in check the schema can state, under whatever key the
 //! host mounts the section at. Build the builder in one place and use it for both the schema and
 //! the runtime, and the published contract and the check cannot drift apart:

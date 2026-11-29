@@ -1,6 +1,9 @@
 //! Test support for hosts: a configuration fixture and the consent conformance suite.
 //!
 //! Enable the `testing` feature in `[dev-dependencies]` only.
+//!
+//! [`LegalFixture`] hands out the types of the `terrace-config` tag this crate pins, so a host on
+//! another tag cannot pass it its own `Jail` or `Error`. The conformance suite has no such limit.
 
 use std::path::PathBuf;
 

@@ -413,9 +413,27 @@ jobs:
           set -euo pipefail
           for crate in terrace-legal-model terrace-legal-dioxus terrace-legal-markdown; do
             if cargo tree -p "${crate}" --all-features -e normal,build --prefix none \
-                | grep -E '^(terrace-config|figment|axum|tokio|hyper)( |$)'; then
-              echo "::error::${crate} depends on a loader or a server crate."
+                | grep -E '^(terrace-config|terrace-describe|figment|axum|tokio|hyper)( |$)'; then
+              echo "::error::${crate} depends on a loader, a schema or a server crate."
               echo "It ships into a browser bundle, where none of them can be linked."
+              exit 1
+            fi
+            echo "${crate}: clean"
+          done
+      # A host on another terrace-config tag could not describe these crates' types if they were
+      # built against their own copy of it. Without `testing`, which is the one feature that loads.
+      - name: No crate reaches terrace-config outside `testing`
+        run: |
+          set -euo pipefail
+          for crate in terrace-legal terrace-legal-axum; do
+            features=consent
+            if [[ "${crate}" == terrace-legal-axum ]]; then
+              features=consent,router,utoipa
+            fi
+            # Captured first: in the condition below, a `cargo tree` that fails would read as clean.
+            tree="$(cargo tree -p "${crate}" --features "${features}" -e normal,build --prefix none)"
+            if grep -E '^terrace-config( |$)' <<<"${tree}"; then
+              echo "::error::${crate} depends on terrace-config."
               exit 1
             fi
             echo "${crate}: clean"

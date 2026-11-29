@@ -1,6 +1,6 @@
 [package]
 name = "terrace-legal"
-description = "Configuration, validation and serving state for operator-configured legal documents, built on terrace-config."
+description = "Configuration, validation and serving state for operator-configured legal documents, described through terrace-describe."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,13 +15,14 @@ default = []
 consent = ["terrace-legal-model/consent", "dep:time"]
 # `LegalFixture` over `terrace_config::testing::Harness`, and the consent conformance suite. For
 # dev-dependencies only.
-testing = ["terrace-config/testing"]
+testing = ["dep:terrace-config", "terrace-config/testing"]
 
 [dependencies]
 base64 = { workspace = true }
 serde = { workspace = true }
 sha2 = { workspace = true }
-terrace-config = { workspace = true }
+terrace-config = { workspace = true, optional = true }
+terrace-describe = { workspace = true }
 terrace-legal-model = { workspace = true }
 thiserror = { workspace = true }
 time = { workspace = true, optional = true, features = ["parsing", "formatting"] }

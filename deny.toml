@@ -36,5 +36,5 @@ deny = []
 unknown-registry = "deny"
 unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
-# The configuration loader is consumed as a tagged git dependency.
+# `terrace-describe` and the configuration loader are consumed as tagged git dependencies.
 allow-git = ["https://github.com/TimSchoenle/terrace-config"]
