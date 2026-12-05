@@ -22,8 +22,51 @@ env:
   RUSTFLAGS: "-D warnings"
 
 jobs:
+  # Release-please pull requests only bump the version and write the changelog, and every suite
+  # below already ran on the commits being released, so the suites skip on them. `release-pr`
+  # decides that once; the gated jobs read its `skip` output. A skipped job satisfies a required
+  # check, so the pull request stays mergeable.
+  # `!cancelled()` keeps a failed `release-pr` from skipping them: the suites then run.
+  # `consumer-smoke-test` still runs: it builds each package from this commit by git URL, the way
+  # a consumer pins the tag this pull request creates, so the version bump is still compiled.
+  release-pr:
+    name: Release PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      skip: ${{ steps.detect.outputs.skip }}
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - name: Detect a release-please pull request
+        id: detect
+        env:
+          # automatic-release-manager[bot], the GitHub App that opens the release-please pull
+          # requests. Its user id, not its login: an id cannot be taken over by renaming.
+          RELEASE_BOT_USER_ID: "248313786"
+          AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        # A `release-please--` branch of this repository (a fork cannot claim the name), opened
+        # by the release App. Anything else, including every push, runs the full suite.
+        run: |
+          skip=false
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] \
+            && [[ "$HEAD_REF" == release-please--* ]] \
+            && [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ] \
+            && [ "$AUTHOR_ID" = "$RELEASE_BOT_USER_ID" ]; then
+            skip=true
+            echo "::notice::release-please pull request: suites skipped"
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
   fmt:
     name: fmt
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -48,6 +91,8 @@ jobs:
 
   clippy:
     name: clippy (${{ matrix.features }})
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -76,6 +121,8 @@ jobs:
 
   test:
     name: test (${{ matrix.os }})
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     permissions:
@@ -102,6 +149,8 @@ jobs:
   # the loader tests need the harness.
   test-consent-off:
     name: test (consent off)
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -121,6 +170,7 @@ jobs:
   # environment and no secret. `.github/codecov.yml` decides what the Codecov statuses check.
   codecov:
     name: codecov
+    needs: release-pr
     runs-on: ubuntu-latest
     # Each pull request in a stack runs this workflow, so one push near the bottom of a stack
     # re-runs it once per pull request above. This job is expensive, so it runs only where its
@@ -131,9 +181,10 @@ jobs:
     # Safe only because a stack merges bottom-up: each pull request becomes the lowest before it
     # can merge, and landing the one below rebases it, a push that runs this job again.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 30
     permissions:
       contents: read # Required to checkout the code
@@ -155,12 +206,14 @@ jobs:
   # while a consumer's build does not.
   features:
     name: features (${{ matrix.features }})
+    needs: release-pr
     runs-on: ubuntu-latest
     # Stack tier: same condition and reason as `codecov`.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 20
     permissions:
       contents: read
@@ -186,6 +239,8 @@ jobs:
   # The three crates that ship into a browser bundle have to build for it, in both feature sets.
   wasm32:
     name: wasm32
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -213,6 +268,8 @@ jobs:
 
   doc:
     name: doc
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -251,12 +308,14 @@ jobs:
   # `cargo fuzz run` for hours.
   fuzz:
     name: fuzz
+    needs: release-pr
     runs-on: ubuntu-latest
     # Stack tier: same condition and reason as `codecov`.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 30
     permissions:
       contents: read
@@ -363,6 +422,8 @@ jobs:
 
   deny:
     name: deny
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -397,12 +458,14 @@ jobs:
 
   msrv:
     name: msrv
+    needs: release-pr
     runs-on: ubuntu-latest
     # Stack tier: same condition and reason as `codecov`.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 20
     permissions:
       contents: read
@@ -432,6 +495,8 @@ jobs:
   # looser one reports a dependency that is not there.
   boundaries:
     name: boundaries
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -490,12 +555,14 @@ jobs:
   # Two crates hold all the pure logic and configuration handling, and they carry the bar.
   coverage:
     name: coverage
+    needs: release-pr
     runs-on: ubuntu-latest
     # Stack tier: same condition and reason as `codecov`.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 30
     permissions:
       contents: read
@@ -526,12 +593,14 @@ jobs:
   # step rather than a trigger, so the job still reports on every pull request.
   mutants:
     name: mutants
+    needs: release-pr
     runs-on: ubuntu-latest
     # Stack tier: same condition and reason as `codecov`.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && needs.release-pr.outputs.skip != 'true' && !cancelled()
     timeout-minutes: 45
     permissions:
       contents: read
@@ -581,6 +650,8 @@ jobs:
   # on legitimate text.
   design-reference:
     name: design-reference
+    needs: release-pr
+    if: needs.release-pr.outputs.skip != 'true' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -610,6 +681,7 @@ jobs:
     name: ci
     if: always()
     needs:
+      - release-pr
       - fmt
       - clippy
       - test
