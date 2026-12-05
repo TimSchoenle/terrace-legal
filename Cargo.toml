@@ -28,9 +28,12 @@ terrace-legal-markdown = { version = "0.4.0", path = "crates/terrace-legal-markd
 
 # The schema interface the crates implement. Not `terrace-config`, which would change the identity of
 # those types with each of its releases: a host on another tag could then not describe them.
-terrace-describe = { git = "https://github.com/TimSchoenle/terrace-config", tag = "terrace-describe-v1.0.1" }
-# For tests and the `testing` feature only.
-terrace-config = { git = "https://github.com/TimSchoenle/terrace-config", tag = "v0.19.0", default-features = false, features = ["loader", "schema"] }
+terrace-describe = { git = "https://github.com/TimSchoenle/terrace-config", tag = "terrace-describe-v1.1.0" }
+# For tests and the `testing` feature only. Must resolve the same terrace-describe tag as above, or
+# the derived impls name a different `Describe` trait than the loader expects.
+# TEMPORARY: head of terrace-config PR 456 (0.20, the first release on terrace-describe 1.1). Swap
+# for the v0.20.0 tag once it is published.
+terrace-config = { git = "https://github.com/TimSchoenle/terrace-config", rev = "b043ba6ba60d18076dbb9e3f52058b6aa59fd54d", default-features = false, features = ["loader", "schema"] }
 
 axum = { version = "0.8.9", default-features = false, features = ["json", "query", "original-uri"] }
 base64 = "0.23.1"
