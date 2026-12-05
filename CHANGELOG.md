@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0](https://github.com/TimSchoenle/terrace-legal/compare/v0.4.0...v0.5.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* a host must build with terrace-config 0.20 or later (terrace-describe 1.1). On terrace-config 0.19 the types implement a different `Describe` trait than the loader expects.
+
+### Features
+
+* prune unnecessary cargo-deny skip entries automatically ([#157](https://github.com/TimSchoenle/terrace-legal/issues/157)) ([57ea11e](https://github.com/TimSchoenle/terrace-legal/commit/57ea11ea74a0e0295e9adbb8392fb6c4f805a78b))
+
+
+### Dependencies
+
+* **deps:** update rust crate http to v1.6.0 ([#159](https://github.com/TimSchoenle/terrace-legal/issues/159)) ([710949e](https://github.com/TimSchoenle/terrace-legal/commit/710949e18d1310fc37aeb76e6013ddb3b98a3909))
+* **deps:** update rust crate sha2 to v0.11.3 ([#155](https://github.com/TimSchoenle/terrace-legal/issues/155)) ([719deb1](https://github.com/TimSchoenle/terrace-legal/commit/719deb1cd396b40546d1a3ad970272626e5885af))
+* upgrade terrace-describe to 1.1.0 and terrace-config to 0.20.0 ([#160](https://github.com/TimSchoenle/terrace-legal/issues/160)) ([7d68e6b](https://github.com/TimSchoenle/terrace-legal/commit/7d68e6b6e9fe36bb0449ecbaa5ae42c023b17f64))
+
 ## [0.4.0](https://github.com/TimSchoenle/terrace-legal/compare/v0.3.9...v0.4.0) (2026-11-29)
 
 
