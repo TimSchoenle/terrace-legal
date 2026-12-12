@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1](https://github.com/TimSchoenle/terrace-legal/compare/v0.5.0...v0.5.1) (2026-12-12)
+
+
+### Dependencies
+
+* **deps:** update rust crate serde to v1.0.230 ([#174](https://github.com/TimSchoenle/terrace-legal/issues/174)) ([fd6eb20](https://github.com/TimSchoenle/terrace-legal/commit/fd6eb20c3500d6884721d8bab6a0f395f38d0e38))
+* **deps:** update rust crate serde_json to v1.0.157 [security] ([#164](https://github.com/TimSchoenle/terrace-legal/issues/164)) ([ac95c8b](https://github.com/TimSchoenle/terrace-legal/commit/ac95c8bb39befe1583c608fc3249c2983173585f))
+
 ## [0.5.0](https://github.com/TimSchoenle/terrace-legal/compare/v0.4.0...v0.5.0) (2026-12-05)
 
 
