@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/TimSchoenle/terrace-legal/compare/v0.5.1...v0.5.2) (2026-12-19)
+
+
+### Dependencies
+
+* **deps:** update rust crate terrace-config to v0.20.1 ([#182](https://github.com/TimSchoenle/terrace-legal/issues/182)) ([4a196cd](https://github.com/TimSchoenle/terrace-legal/commit/4a196cdb02218e6d94690adadb3e9eb72c678892))
+
 ## [0.5.1](https://github.com/TimSchoenle/terrace-legal/compare/v0.5.0...v0.5.1) (2026-12-16)
 
 
