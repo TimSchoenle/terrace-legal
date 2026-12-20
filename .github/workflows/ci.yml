@@ -115,7 +115,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
-      - uses: TimSchoenle/actions/actions/rust/clippy@ded012bb09f11e42381c9b1b7c3ff0dbc09156bf # tag=actions-rust-clippy-v2.0.1
+      - uses: TimSchoenle/actions/actions/rust/clippy@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-clippy-v2.0.2
         with:
           clippy_arguments: --workspace ${{ matrix.features }} --all-targets
 
@@ -137,7 +137,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
-      - uses: TimSchoenle/actions/actions/rust/test@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-test-v2.0.11
+      - uses: TimSchoenle/actions/actions/rust/test@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-test-v2.0.12
         with:
           # `--workspace`, so every crate is tested, and `--all-features`, which is what compiles
           # the integration tests at all: a test file whose `cfg` is not satisfied is silently
@@ -160,7 +160,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
-      - uses: TimSchoenle/actions/actions/rust/test@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-test-v2.0.11
+      - uses: TimSchoenle/actions/actions/rust/test@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-test-v2.0.12
         with:
           test_arguments: --workspace --no-default-features --features testing
 
@@ -194,7 +194,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
-      - uses: TimSchoenle/actions/actions/rust/coverage-codecov@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-coverage-codecov-v2.1.11
+      - uses: TimSchoenle/actions/actions/rust/coverage-codecov@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-coverage-codecov-v2.1.12
         with:
           # The arguments `test` uses. The consent-off build is not measured: Codecov takes one
           # upload per commit.
@@ -232,7 +232,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
-      - uses: TimSchoenle/actions/actions/rust/cargo-check@49acdef9979f343817ec2a85ddd25e5f34befc8b # tag=actions-rust-cargo-check-v2.0.0
+      - uses: TimSchoenle/actions/actions/rust/cargo-check@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-cargo-check-v2.0.1
         with:
           check_arguments: --workspace --lib ${{ matrix.features }}
 
@@ -331,7 +331,7 @@ jobs:
         with:
           toolchain: nightly
           components: clippy
-      - uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-fuzz
       - name: Replay the corpus
@@ -577,7 +577,7 @@ jobs:
       - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-llvm-cov
       # The whole workspace runs, because the axum tests are what exercise most of the consent code
@@ -633,7 +633,7 @@ jobs:
       - if: steps.changed.outputs.run == 'true'
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
       - if: steps.changed.outputs.run == 'true'
-        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-mutants
       # Zero survivors: `cargo mutants` exits non-zero when a mutant is missed.
