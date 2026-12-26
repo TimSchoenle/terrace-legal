@@ -31,7 +31,7 @@ terrace-legal-markdown = { version = "0.5.2", path = "crates/terrace-legal-markd
 terrace-describe = { git = "https://github.com/TimSchoenle/terrace-config", tag = "terrace-describe-v1.1.0" }
 # For tests and the `testing` feature only. Must resolve the same terrace-describe tag as above, or
 # the derived impls name a different `Describe` trait than the loader expects.
-terrace-config = { git = "https://github.com/TimSchoenle/terrace-config", tag = "v0.20.1", default-features = false, features = ["loader", "schema"] }
+terrace-config = { git = "https://github.com/TimSchoenle/terrace-config", tag = "v0.20.2", default-features = false, features = ["loader", "schema"] }
 
 axum = { version = "0.8.9", default-features = false, features = ["json", "query", "original-uri"] }
 base64 = "0.23.1"
