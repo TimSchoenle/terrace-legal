@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.3](https://github.com/TimSchoenle/terrace-legal/compare/v0.5.2...v0.5.3) (2027-01-02)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#200](https://github.com/TimSchoenle/terrace-legal/issues/200)) ([7b49585](https://github.com/TimSchoenle/terrace-legal/commit/7b495852768abd014bf414bcbd34a625b08d248e))
+* **deps:** lock file maintenance ([#201](https://github.com/TimSchoenle/terrace-legal/issues/201)) ([cb415ee](https://github.com/TimSchoenle/terrace-legal/commit/cb415ee3eb8435a38285e74014bf9ff265ca5657))
+* **deps:** update rust crate terrace-config to v0.20.2 ([#194](https://github.com/TimSchoenle/terrace-legal/issues/194)) ([fdcb58b](https://github.com/TimSchoenle/terrace-legal/commit/fdcb58b62c7dce6579921c35dfc44859f273f29e))
+* **deps:** update rust crate thiserror to v2.0.24 ([#196](https://github.com/TimSchoenle/terrace-legal/issues/196)) ([14f5e33](https://github.com/TimSchoenle/terrace-legal/commit/14f5e334f40431e21554de82ec9c66599a14b80a))
+* **deps:** update rust crate thiserror to v2.0.26 ([#206](https://github.com/TimSchoenle/terrace-legal/issues/206)) ([a064aa4](https://github.com/TimSchoenle/terrace-legal/commit/a064aa4253aa6efbd54a238239f2733182ade482))
+* **deps:** update rust crate thiserror to v2.0.27 ([#207](https://github.com/TimSchoenle/terrace-legal/issues/207)) ([b484ad9](https://github.com/TimSchoenle/terrace-legal/commit/b484ad94afc3db25f48bd85e36444eed337d1d17))
+* **deps:** update rust crate tokio to v1.55.1 ([#205](https://github.com/TimSchoenle/terrace-legal/issues/205)) ([acfb10b](https://github.com/TimSchoenle/terrace-legal/commit/acfb10b61163bddc0970d6367c1288f2b221c297))
+
 ## [0.5.2](https://github.com/TimSchoenle/terrace-legal/compare/v0.5.1...v0.5.2) (2026-12-24)
 
 
